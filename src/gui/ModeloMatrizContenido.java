@@ -18,8 +18,8 @@ public class ModeloMatrizContenido extends DefaultTableModel{
 	 */
 	
 	private static final long serialVersionUID = 1L;
-
-	 private List<String> lTitulos = Arrays.asList("", "90+", "80+", "70+", "50+");
+	// Columnas ordenadas de mayor a menor nota: se leen como 4,5 o más, 4 o más...
+	 private List<String> lTitulos = Arrays.asList("", "4,5+ estrellas", "4+ estrellas", "3,5+ estrellas", "2,5+ estrellas");
 	    private Object[][] matriz;
 
 	    public ModeloMatrizContenido(List<Contenido> listaContenidos) {
@@ -47,14 +47,15 @@ public class ModeloMatrizContenido extends DefaultTableModel{
 
 	    /**
 	     * Devuelve el índice de columna según la valoración.
-	     * 90+ -> 1, 80+ -> 2, 70+ -> 3, 50+ -> 4
+	     * La valoración va de 0 a 5 estrellas.
+	     * 4,5+ -> 1, 4+ -> 2, 3,5+ -> 3, 2,5+ -> 4
 	     */
 	    private int obtenerColumnaValoracion(double valoracion) {
-	        if (valoracion >= 90) return 1;
-	        if (valoracion >= 80) return 2;
-	        if (valoracion >= 70) return 3;
-	        if (valoracion >= 50) return 4;
-	        return -1; // por debajo de 50 no se muestra
+	        if (valoracion >= 4.5) return 1;
+	        if (valoracion >= 4.0) return 2;
+	        if (valoracion >= 3.5) return 3;
+	        if (valoracion >= 2.5) return 4;
+	        return -1; // por debajo de 2,5 estrellas no se muestra
 	    }
 
 	    @Override
