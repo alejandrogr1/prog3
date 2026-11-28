@@ -219,18 +219,16 @@ public class InterfazHerramientas extends JFrame {
 			botonPerfil.addActionListener(e -> menuPerfil.show(botonPerfil, 0, 60));
 			opcionPerfil.addActionListener(e -> {
 				new InterfazPerfil().setVisible(true);
-				ventanaActual.setVisible(false);
+				SwingUtilities.getWindowAncestor(botonPerfil).setVisible(false);
 			});
 			
 			opcionDesconectar.addActionListener(e -> {
 				int respuesta =JOptionPane.showConfirmDialog(null, "¿Seguro que quieres desconectar?", "Desconectar", JOptionPane.YES_NO_OPTION);
 				if (respuesta == JOptionPane.YES_OPTION) {
 					new VentanaLogin().setVisible(true);
-					ventanaActual.setVisible(false);
+					SwingUtilities.getWindowAncestor(botonPerfil).setVisible(false);
 				}
 			});
-			
-			//Añadir a panel principal, derecha
 
 			// Añadir a panel principal, derecha
 
