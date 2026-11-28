@@ -15,7 +15,10 @@ import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
+import javax.swing.JMenuItem;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JPopupMenu;
 import javax.swing.JRadioButton;
 
 public class InterfazHerramientas extends JFrame {
@@ -355,6 +358,31 @@ public class InterfazHerramientas extends JFrame {
 			iconoPerfil = imageResize(iconoPerfil, 50, 50);
 			JButton botonPerfil = new JButton(iconoPerfil);
 			botonPerfil.setPreferredSize(new Dimension(70, 60));
+			
+			JPopupMenu menuPerfil = new JPopupMenu();
+			JMenuItem opcionPerfil = new JMenuItem("Perfil");
+			JMenuItem opcionCambiarPerfil = new JMenuItem("Cambiar perfil");
+			JMenuItem opcionOpciones = new JMenuItem("Opciones");
+			JMenuItem opcionDesconectar = new JMenuItem("Desconectar");
+			
+			menuPerfil.add(opcionPerfil);
+			menuPerfil.add(opcionCambiarPerfil);
+			menuPerfil.add(opcionOpciones);
+			menuPerfil.add(opcionDesconectar);
+			
+			botonPerfil.addActionListener(e -> menuPerfil.show(botonPerfil, 0, 60));
+			opcionPerfil.addActionListener(e -> {
+				new InterfazPerfil().setVisible(true);
+				cerrarVentanaActual();
+			});
+			
+			opcionDesconectar.addActionListener(e -> {
+				int respuesta =JOptionPane.showConfirmDialog(null, "¿Seguro que quieres desconectar?", "Desconectar", JOptionPane.YES_NO_OPTION);
+				if (respuesta == JOptionPane.YES_OPTION) {
+					new VentanaLogin().setVisible(true);
+					cerrarVentanaActual();
+				}
+			});
 			
 			//Añadir a panel principal, derecha
 			panelNotificacion.add(botonNotificacion);
