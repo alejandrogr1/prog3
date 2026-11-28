@@ -70,10 +70,10 @@ public class BD {
 	 */
 	public void crearTablaPeliculas() {
 		String sql = "CREATE TABLE IF NOT EXISTS Peliculas ("
-				   + "nombre String PRIMARY KEY NOT NULL,"
-				   + "genero String,"
+				   + "nombre TEXT PRIMARY KEY NOT NULL,"
+				   + "genero TEXT,"
 				   + "anyo int,"
-				   + "descripcion String,"
+				   + "descripcion TEXT,"
 				   + "rating double,"
 				   + "VIP Integer,"
 				   + "duracion int);";
@@ -92,10 +92,10 @@ public class BD {
 	 */
 	public void crearTablaSeries() {
 		String sql = "CREATE TABLE IF NOT EXISTS Series ("
-				+ "nombre String PRIMARY KEY NOT NULL,"
-				+ "genero String,"
+				+ "nombre TEXT PRIMARY KEY NOT NULL,"
+				+ "genero TEXT,"
 				+ "anyo int,"
-				+ "descripcion String,"
+				+ "descripcion TEXT,"
 				+ "rating double,"
 				+ "VIP Integer,"
 				+ "temporadas int,"
@@ -115,10 +115,10 @@ public class BD {
 	 */
 	public void crearTablaUsuarios() {
 		String sql = "CREATE TABLE IF NOT EXISTS Usuarios ("
-				+ "Usuario String PRIMARY KEY NOT NULL,"
-				+ "contrasenya String," 
-				+ "nombre String,"
-				+ "email String);";
+				+ "Usuario TEXT PRIMARY KEY NOT NULL,"
+				+ "contrasenya TEXT,"
+				+ "nombre TEXT,"
+				+ "email TEXT);";
 		
 		try {
 			PreparedStatement ps = con.prepareStatement(sql);
