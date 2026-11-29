@@ -16,6 +16,7 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
+import javax.swing.SwingUtilities;
 
 
 public class InterfazHome extends JFrame {
@@ -31,7 +32,8 @@ public class InterfazHome extends JFrame {
 		setResizable(false);
 		setLocationRelativeTo(null);
 	//Añadir el MenuBar
-		this.setJMenuBar(new InterfazHerramientas().añadirMenu(this));
+		InterfazHerramientas herramientas = new InterfazHerramientas();
+		this.setJMenuBar(herramientas.añadirMenu(this));
 		setLayout(new BorderLayout());
 		
 		//--------BUSCADOR--------
@@ -51,20 +53,7 @@ public class InterfazHome extends JFrame {
 		//--------NOTIFICACIONES Y PERFIL--------
 		
 	//Panel con los botones notificación y perfil alineados a la derecha
-		JPanel panelNotificacion = new JPanel(new FlowLayout(FlowLayout.RIGHT, 20, 10));
-		
-		ImageIcon iconoNotificacion = new ImageIcon(getClass().getResource("/images/notis.png"));
-		iconoNotificacion = imageResize(iconoNotificacion, 50, 50);
-		JButton botonNotificacion = new JButton(iconoNotificacion);
-		botonNotificacion.setPreferredSize(new Dimension(70, 60));
-		
-		ImageIcon iconoPerfil = new ImageIcon(getClass().getResource("/images/Perfil.png"));
-		iconoPerfil = imageResize(iconoPerfil, 50, 50);
-		JButton botonPerfil = new JButton(iconoPerfil);
-		botonPerfil.setPreferredSize(new Dimension(70, 60));
-		
-		panelNotificacion.add(botonNotificacion);
-		panelNotificacion.add(botonPerfil);
+		JPanel panelNotificacion = herramientas.añadirPerfilyNotificacion();
 		
 	//Panel vacio a la izquierda para alinear correctamente el buscador,
 	//con el mismo ancho que el panel notificaciones
@@ -120,11 +109,34 @@ public class InterfazHome extends JFrame {
 		panelCartas.add(crearCarta("Película 1", Color.RED), "carta 1");
 		panelCartas.add(crearCarta("Película 2", Color.BLUE), "carta 2");
 		panelCartas.add(crearCarta("Película 3", Color.GREEN), "carta 3");
+	//Hilo que pasa de carta solo
+		Thread hilo = new Thread(() -> {
+			while (true) {
+				try {
+				Thread.sleep(4000);
+				}catch (InterruptedException e) {
+					continue;
+				}
+				SwingUtilities.invokeLater(() -> cartas.next(panelCartas));
+			}
+		});
+			hilo.setDaemon(true);
+			hilo.start();	
+	
+			
 	//Flechas izquierda y derecha para pasar a la siguiente carta o a la anterior	
 		JButton flechaIzquierda = new JButton("<");
 		JButton flechaDerecha = new JButton(">");
-		flechaIzquierda.addActionListener(e -> cartas.previous(panelCartas));
-		flechaDerecha.addActionListener(e -> cartas.next(panelCartas));
+		flechaIzquierda.addActionListener(e -> {
+			cartas.previous(panelCartas);
+			hilo.interrupt();});
+		flechaDerecha.addActionListener(e -> {
+			cartas.next(panelCartas);
+			hilo.interrupt();});
+	
+				
+				
+		
 	//Panel del banner, cartas en el centro y flechas a los lados
 		JPanel panelBanner = new JPanel(new BorderLayout());
 		panelBanner.setPreferredSize(new Dimension(1800, 400));
@@ -137,6 +149,7 @@ public class InterfazHome extends JFrame {
 		panelCentro.add(panelBanner, BorderLayout.NORTH);
 		
 		add(panelCentro, BorderLayout.CENTER);
+		
 		//--------SEGUIR VIENDO--------
 		
 	//Panel de Seguir viendo con fila de peliculas que reutiliza añadirPanelPeli de InterfazHerramientas

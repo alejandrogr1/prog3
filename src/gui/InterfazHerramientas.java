@@ -10,6 +10,7 @@ import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.HashMap;
+import java.util.Iterator;
 
 import javax.swing.BorderFactory;
 import javax.swing.Box;
@@ -19,7 +20,10 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JMenu;
 import javax.swing.JMenuBar;
+import javax.swing.JMenuItem;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JPopupMenu;
 import javax.swing.JRadioButton;
 import javax.swing.SwingUtilities;
 
@@ -195,13 +199,90 @@ public class InterfazHerramientas extends JFrame {
 			JButton botonNotificacion = new JButton(iconoNotificacion);
 			botonNotificacion.setPreferredSize(new Dimension(70, 60));
 			
+			ImageIcon iconoNormal = iconoNotificacion;
+			ImageIcon iconoAviso = imageResize(new ImageIcon(getClass().getResource("/images/notisAviso.png")), 50, 50);
+			
+			
+		//Menu de notificaciones
+			JPopupMenu menuNotificaciones = new JPopupMenu();
+			JMenuItem sinAvisos = new JMenuItem("No hay notificaciones");
+			sinAvisos.setEnabled(false);
+			menuNotificaciones.add(sinAvisos);
+			
+		/**	
+		*	//OPCIONES DE PRUEBA
+		*	JMenuItem notiNuevo = new JMenuItem("Nueva película añadida al catálogo");
+		*	JMenuItem notiFav = new JMenuItem("Nuevas temporadas de tu lista");
+		*	JMenuItem notiOferta = new JMenuItem("Nueva oferta disponible");
+		*	
+		*	menuNotificaciones.add(notiNuevo);
+		*	menuNotificaciones.add(notiFav);
+		*	menuNotificaciones.add(notiOferta);
+		*/
+			botonNotificacion.addActionListener(e -> {
+				menuNotificaciones.show(botonNotificacion, 0, 60);
+				botonNotificacion.setIcon(iconoNormal);
+			});
+		
+		//Alerta de notificaciones, SIMULADA
+			String [] frases = {"Nuevo episodio de tu serie favorita", "Tu plan caduca pronto", "Novedades que te pueden interesar"};
+			
+			Thread hiloNoti = new Thread(() -> {
+				for (String frase : frases) {
+					
+				
+					try {
+						Thread.sleep(10000);
+						
+					} catch (InterruptedException e) {
+						// TODO: handle exception
+					}
+					SwingUtilities.invokeLater(() -> {
+						botonNotificacion.setIcon(iconoAviso);
+						menuNotificaciones.remove(sinAvisos);
+						menuNotificaciones.add(new JMenuItem(frase));
+					});
+				}
+				
+			});
+			hiloNoti.setDaemon(true);
+			hiloNoti.start();
+			
+			
 			// Boton de imagen perfil
 			ImageIcon iconoPerfil = new ImageIcon(getClass().getResource("/images/Perfil.png"));
 			iconoPerfil = imageResize(iconoPerfil, 50, 50);
 			JButton botonPerfil = new JButton(iconoPerfil);
 			botonPerfil.setPreferredSize(new Dimension(70, 60));
 			
+
+			JPopupMenu menuPerfil = new JPopupMenu();
+			JMenuItem opcionPerfil = new JMenuItem("Perfil");
+			JMenuItem opcionCambiarPerfil = new JMenuItem("Cambiar perfil");
+			JMenuItem opcionOpciones = new JMenuItem("Opciones");
+			JMenuItem opcionDesconectar = new JMenuItem("Desconectar");
+			
+			menuPerfil.add(opcionPerfil);
+			menuPerfil.add(opcionCambiarPerfil);
+			menuPerfil.add(opcionOpciones);
+			menuPerfil.add(opcionDesconectar);
+			
+			botonPerfil.addActionListener(e -> menuPerfil.show(botonPerfil, 0, 60));
+			opcionPerfil.addActionListener(e -> {
+				new InterfazPerfil().setVisible(true);
+				SwingUtilities.getWindowAncestor(botonPerfil).setVisible(false);
+			});
+			
+			opcionDesconectar.addActionListener(e -> {
+				int respuesta =JOptionPane.showConfirmDialog(null, "¿Seguro que quieres desconectar?", "Desconectar", JOptionPane.YES_NO_OPTION);
+				if (respuesta == JOptionPane.YES_OPTION) {
+					new VentanaLogin().setVisible(true);
+					SwingUtilities.getWindowAncestor(botonPerfil).setVisible(false);
+				}
+			});
+
 			// Añadir a panel principal, derecha
+
 			panelNotificacion.add(botonNotificacion);
 			panelNotificacion.add(botonPerfil);
 
