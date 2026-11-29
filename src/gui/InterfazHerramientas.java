@@ -52,7 +52,7 @@ public class InterfazHerramientas extends JFrame {
 		menuBar.add(menu);
 
 		// Contador de duración VIP, a la derecha de la barra
-		final JLabel duracionVIP = new JLabel("VIP: ninguno");
+		final JLabel duracionVIP = new JLabel("VIP: Ninguno");
 		duracionVIP.setFont(new Font("Georgia", Font.BOLD, 20));
 		// Foreground es color del texto
 		duracionVIP.setForeground(new Color(212, 175, 55)); // Gold
@@ -89,8 +89,8 @@ public class InterfazHerramientas extends JFrame {
 		// Coge el interfazVIP ya creada y guardada en el hashmap
 		InterfazVIP vip = (InterfazVIP) ventanas.get("InterfazVIP");
 		// Con el dato de esa interfazVIP para actualiza el label
-		if (vip == null || vip.vipComprado.equals("none")) {
-			label.setText("VIP: ninguno");
+		if (vip == null || vip.vipComprado.equals(InterfazVIP.SIN_VIP)) {
+			label.setText("VIP: Ninguno");
 		} else {
 			label.setText(vip.vipComprado + "  " + vip.formatoTiempo(vip.segundos));
 		}

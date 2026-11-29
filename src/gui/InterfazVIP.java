@@ -24,7 +24,10 @@ import javax.swing.SwingUtilities;
 
 public class InterfazVIP extends JFrame {
 	
-	String vipComprado = "None";
+	// Constante para indicar que no hay VIP comprado (se usa para guardar y comparar siempre el mismo texto)
+	public static final String SIN_VIP = "Ninguno";
+
+	String vipComprado = SIN_VIP;
 	String fechaInicio = "None";
 	String fechaCaducidad = "None";
 	double totalPagado = 0;
@@ -92,7 +95,7 @@ public class InterfazVIP extends JFrame {
 						
 						// Cuando termina el tiempo actualiza el estado
 						String caducado = vipComprado;
-						vipComprado = "None";
+						vipComprado = SIN_VIP;
 						fechaInicio = "None";
 						fechaCaducidad = "None";
 						totalPagado = 0;
@@ -166,7 +169,7 @@ public class InterfazVIP extends JFrame {
 	public void cambiarTiempo(long segundos1) {
 		
 		// Si no hay vip, demustra un mensaje de que no hay y no hace nada mas
-		if (vipComprado.equals("none")) {
+		if (vipComprado.equals(SIN_VIP)) {
 			JOptionPane.showMessageDialog(this, "No tienes ningún VIP");
 			return;
 		}
