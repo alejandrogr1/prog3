@@ -130,7 +130,29 @@ public class BD {
 	}
 	
 	
-	/** 
+	/**
+	 * Metodo que vacía las tablas antes de volver a insertar los datos de ejemplo.
+	 * Así MainBD se puede ejecutar varias veces sin que falle por claves primarias repetidas.
+	 */
+	public void vaciarTablas() {
+		String[] tablas = {"Peliculas", "Series", "Usuarios"};
+
+		for (String tabla : tablas) {
+			// El nombre de una tabla no se puede pasar con '?', pero aquí viene de un array fijo (no lo escribe el usuario)
+			String sql = "DELETE FROM " + tabla + ";";
+
+			// try-with-resources: el PreparedStatement se cierra solo, aunque haya error
+			try (PreparedStatement ps = con.prepareStatement(sql)) {
+				int filas = ps.executeUpdate(); // devuelve el número de filas borradas
+				System.out.println("Tabla " + tabla + " vaciada (" + filas + " filas borradas)");
+			} catch (SQLException e) {
+				System.err.println("Error al vaciar la tabla " + tabla);
+				e.printStackTrace();
+			}
+		}
+	}
+
+	/**
 	 * Metodo que inserta Peliculas en la tabla Peliculas
 	 * 
 	 * @param p

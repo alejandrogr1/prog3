@@ -12,7 +12,10 @@ public class MainBD {
 		bd.crearTablaPeliculas();
 		bd.crearTablaSeries();
 		bd.crearTablaUsuarios();
-		
+
+		// Borramos los datos anteriores para que no se repitan las claves primarias
+		bd.vaciarTablas();
+
 		bd.insertarCatalogoPeliculas(c.getPeliculas());
 		bd.insertarCatalogoSeries(c.getSeries());
 		
