@@ -14,13 +14,13 @@ public class MainBD {
 		bd.crearTablaUsuarios();
 
 		// Borramos los datos anteriores para que no se repitan las claves primarias
-		bd.vaciarTablas();
+//		bd.vaciarTablas();
 
 		bd.insertarCatalogoPeliculas(c.getPeliculas());
 		bd.insertarCatalogoSeries(c.getSeries());
 		
 		
-		Usuario u1 = new Usuario("ADMIN", "1234", "EQUIPO21", "test@gmail.com");
+		Usuario u1 = new Usuario("admin", "admin", "EQUIPO21", "test@gmail.com");
 		bd.insertarUsuarios(u1);
 		
 		

@@ -9,9 +9,12 @@ import java.awt.event.ActionListener;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
+
+import bd.BD;
 
 public class VentanaLogin extends JFrame {
 
@@ -25,7 +28,10 @@ public class VentanaLogin extends JFrame {
 	private JTextField tNombre,tContraseña;
 	private JButton iniciarSesion;
 	
-	public VentanaLogin() {
+	private BD bd;
+	
+	public VentanaLogin(BD bd) {
+		
 		
 		//PROPIEDADES
 		setDefaultCloseOperation(EXIT_ON_CLOSE);
@@ -50,9 +56,27 @@ public class VentanaLogin extends JFrame {
 
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				new InterfazHome().setVisible(true);
+				String Usuario = tNombre.getText().trim();
+				String contrasenya = tContraseña.getText();
+				
+				if(Usuario.isEmpty() || contrasenya.isEmpty()) {
+					JOptionPane.showMessageDialog(VentanaLogin.this,
+			                "Rellena usuario y contraseña",
+			                "Campos vacíos",
+			                JOptionPane.WARNING_MESSAGE);
+			            return;
+				}
+				
+				if(bd.login(Usuario, contrasenya)) {
+					new InterfazHome().setVisible(true);
 			        dispose();
 				// cierra la ventanalogin y abre home
+				}else {
+					JOptionPane.showMessageDialog(VentanaLogin.this,
+			                "Usuario o contraseña incorrectos",
+			                "Error de login",
+			                JOptionPane.ERROR_MESSAGE);
+				}
 			}
 		});
 		
@@ -87,11 +111,6 @@ public class VentanaLogin extends JFrame {
 
 		
 		setVisible(true);
-	}
-	
-	public static void main(String[] args) {
-		new VentanaLogin();
-		
 	}
 	
 	

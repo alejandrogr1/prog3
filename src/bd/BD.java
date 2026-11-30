@@ -252,4 +252,33 @@ public class BD {
 	}
 	
 	
+	/**
+	 * TODO: Metodo para uso de VentanaLogin
+	 * @param nombreUsuario
+	 */
+	public boolean login(String nombreUsuario,String contrasenya) {
+		
+		String sql = "SELECT contrasenya FROM Usuarios WHERE Usuario = ?;" ;
+		
+		try (PreparedStatement ps = con.prepareStatement(sql)){
+			
+			ps.setString(1, nombreUsuario);
+			
+			ResultSet rs = ps.executeQuery();
+			
+			if(rs.next()) {
+				String contrasenyaBD = rs.getString("contrasenya");
+				return contrasenyaBD.equals(contrasenya);
+			}
+			
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		
+		return false;
+		
+	}
+	
+	
+	
 }

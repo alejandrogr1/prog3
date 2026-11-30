@@ -27,7 +27,11 @@ import javax.swing.JPopupMenu;
 import javax.swing.JRadioButton;
 import javax.swing.SwingUtilities;
 
+import bd.BD;
+
 public class InterfazHerramientas extends JFrame {
+	
+	private BD bd;
 
 	//Variable para guardar la ventana actual
 	private JFrame ventanaActual;
@@ -278,7 +282,8 @@ public class InterfazHerramientas extends JFrame {
 			opcionDesconectar.addActionListener(e -> {
 				int respuesta =JOptionPane.showConfirmDialog(null, "¿Seguro que quieres desconectar?", "Desconectar", JOptionPane.YES_NO_OPTION);
 				if (respuesta == JOptionPane.YES_OPTION) {
-					new VentanaLogin().setVisible(true);
+//					TODO: fix
+					new VentanaLogin(bd).setVisible(true);
 					SwingUtilities.getWindowAncestor(botonPerfil).setVisible(false);
 				}
 			});
