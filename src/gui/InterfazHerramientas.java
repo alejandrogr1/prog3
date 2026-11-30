@@ -204,6 +204,7 @@ public class InterfazHerramientas extends JFrame {
 			
 			
 		//Menu de notificaciones
+			//Menu desplegable
 			JPopupMenu menuNotificaciones = new JPopupMenu();
 			JMenuItem sinAvisos = new JMenuItem("No hay notificaciones");
 			sinAvisos.setEnabled(false);
@@ -219,6 +220,7 @@ public class InterfazHerramientas extends JFrame {
 		*	menuNotificaciones.add(notiFav);
 		*	menuNotificaciones.add(notiOferta);
 		*/
+			// Al abrir el menu el icono vuelve al original
 			botonNotificacion.addActionListener(e -> {
 				menuNotificaciones.show(botonNotificacion, 0, 60);
 				botonNotificacion.setIcon(iconoNormal);
@@ -226,7 +228,7 @@ public class InterfazHerramientas extends JFrame {
 		
 		//Alerta de notificaciones, SIMULADA
 			String [] frases = {"Nuevo episodio de tu serie favorita", "Tu plan caduca pronto", "Novedades que te pueden interesar"};
-			
+			// Hilo que simula la llegada de notificaciones y cambia el icono, mas adelante implementar la BD
 			Thread hiloNoti = new Thread(() -> {
 				for (String frase : frases) {
 					
@@ -255,7 +257,7 @@ public class InterfazHerramientas extends JFrame {
 			JButton botonPerfil = new JButton(iconoPerfil);
 			botonPerfil.setPreferredSize(new Dimension(70, 60));
 			
-
+			//Menu desplegable del perfil, de momento solo abrir interfaz perfil y cerrar sesion
 			JPopupMenu menuPerfil = new JPopupMenu();
 			JMenuItem opcionPerfil = new JMenuItem("Perfil");
 			JMenuItem opcionCambiarPerfil = new JMenuItem("Cambiar perfil");
@@ -266,13 +268,13 @@ public class InterfazHerramientas extends JFrame {
 			menuPerfil.add(opcionCambiarPerfil);
 			menuPerfil.add(opcionOpciones);
 			menuPerfil.add(opcionDesconectar);
-			
+			//Abre el perfil, y oculta la ventana en la que esta el boton
 			botonPerfil.addActionListener(e -> menuPerfil.show(botonPerfil, 0, 60));
 			opcionPerfil.addActionListener(e -> {
 				new InterfazPerfil().setVisible(true);
 				SwingUtilities.getWindowAncestor(botonPerfil).setVisible(false);
 			});
-			
+			//Alerta de confirmacion al pulsar desconectar
 			opcionDesconectar.addActionListener(e -> {
 				int respuesta =JOptionPane.showConfirmDialog(null, "¿Seguro que quieres desconectar?", "Desconectar", JOptionPane.YES_NO_OPTION);
 				if (respuesta == JOptionPane.YES_OPTION) {
