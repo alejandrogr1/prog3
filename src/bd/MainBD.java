@@ -8,7 +8,7 @@ public class MainBD {
 		BD bd = new BD();
 		Catalogo c = Catalogo.crearCatalogoDeEjemplo();
 		
-		bd.initBD("DATABASE.db");
+		bd.initBD("DATABASE.DB");
 		bd.crearTablaPeliculas();
 		bd.crearTablaSeries();
 		bd.crearTablaUsuarios();
