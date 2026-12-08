@@ -19,6 +19,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
 
+import bd.BD;
 import domain.Catalogo;
 import domain.Contenido;
 import domain.TipoContenido;
@@ -35,12 +36,13 @@ public class InterfazHome extends JFrame {
 	private JComboBox<String> comboOrden;
 	private JPanel panelFilaPelis;
 	private Catalogo catalogo;
+	private BD bd;
 	
-	
-	public InterfazHome() {
+	//TODO
+	public InterfazHome(BD bd) {
 	//Catalogo de ejemplo, mas tarde usare la BD	
-		catalogo = Catalogo.crearCatalogoDeEjemplo();
-		
+//		catalogo = Catalogo.crearCatalogoDeEjemplo();
+		catalogo = bd.ReturnCatalogoBD();
 		//--------VENTANA--------
 		
 	//Estructura de la ventana, tamaño fijo, centrada en la pantalla

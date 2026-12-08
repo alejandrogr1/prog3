@@ -12,7 +12,6 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
-import javax.swing.SwingUtilities;
 
 import bd.BD;
 
@@ -26,7 +25,7 @@ public class VentanaLogin extends JFrame {
 	private JPanel pCentro,pNorte,pSur,pUsuario,pContrasenya,pCampoNombre,pCampoContraseña;
 	private JLabel lNombre,lContraseña,lVentana;
 	private JTextField tNombre,tContraseña;
-	private JButton iniciarSesion;
+	private JButton iniciarSesion,crearCuenta;
 	
 	private BD bd;
 	
@@ -51,7 +50,7 @@ public class VentanaLogin extends JFrame {
 		pSur = new JPanel();
 		add(pSur,BorderLayout.SOUTH);
 
-		iniciarSesion = new JButton("INICIAR SESIÓN");
+		iniciarSesion = new JButton("Iniciar Sesión");
 		iniciarSesion.addActionListener(new ActionListener() {
 
 			@Override
@@ -68,7 +67,7 @@ public class VentanaLogin extends JFrame {
 				}
 				
 				if(bd.login(Usuario, contrasenya)) {
-					new InterfazHome().setVisible(true);
+					new InterfazHome(bd).setVisible(true);
 			        dispose();
 				// cierra la ventanalogin y abre home
 				}else {
@@ -80,11 +79,25 @@ public class VentanaLogin extends JFrame {
 			}
 		});
 		
+		getRootPane().setDefaultButton(iniciarSesion);
+		
+		crearCuenta = new JButton("Crear Cuenta");
+		crearCuenta.addActionListener(new ActionListener() {
+			
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				new InterfazCuenta(bd).setVisible(true);
+				dispose();
+				
+			}
+		});
+		
 		pSur.add(iniciarSesion);
+		pSur.add(crearCuenta);
 
 		lVentana = new JLabel("INICIO DE SESION");
 
-		lNombre = new JLabel("Nombre de usuario");
+		lNombre = new JLabel("Usuario");
 		lNombre.setHorizontalAlignment(JLabel.CENTER);
 		tNombre = new JTextField(15);
 		

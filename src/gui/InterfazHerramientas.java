@@ -10,7 +10,6 @@ import java.awt.Image;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.HashMap;
-import java.util.Iterator;
 
 import javax.swing.BorderFactory;
 import javax.swing.Box;
@@ -31,6 +30,8 @@ import bd.BD;
 
 public class InterfazHerramientas extends JFrame {
 	
+	private static final long serialVersionUID = 1L;
+
 	private BD bd;
 
 	//Variable para guardar la ventana actual
@@ -118,7 +119,7 @@ public class InterfazHerramientas extends JFrame {
 		// Si no hay, la crea 
 		if (destino == null) {
 			if (nombre.equals("InterfazHome")) {
-				destino = new InterfazHome();
+				destino = new InterfazHome(bd);
 			} else if (nombre.equals("InterfazPeli")) {
 				destino = new InterfazPeli();
 			} else if (nombre.equals("InterfazSerie")) {

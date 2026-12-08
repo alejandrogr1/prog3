@@ -6,10 +6,10 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
 
+import domain.Catalogo;
 import domain.Contenido;
+import domain.Genero;
 import domain.Pelicula;
 import domain.Serie;
 import domain.Usuario;
@@ -75,7 +75,7 @@ public class BD {
 				   + "anyo int,"
 				   + "descripcion TEXT,"
 				   + "rating double,"
-				   + "VIP Integer,"
+				   + "VIP int,"
 				   + "duracion int);";
 		try {
 			PreparedStatement ps = con.prepareStatement(sql);
@@ -97,7 +97,7 @@ public class BD {
 				+ "anyo int,"
 				+ "descripcion TEXT,"
 				+ "rating double,"
-				+ "VIP Integer,"
+				+ "VIP int,"
 				+ "temporadas int,"
 				+ "episodios int);";
 		
@@ -227,7 +227,7 @@ public class BD {
 	
 	/**
 	 * Metodo que inserta Usuarios en la tabla Usuarios
-	 * TODO: no hay catalogo de usuarios por lo que hay que meterlos uno a uno? TODO
+	 * 
 	 * @param u
 	 */
 	public void insertarUsuarios(Usuario u) {
@@ -237,7 +237,6 @@ public class BD {
 		try {
 			PreparedStatement ps = con.prepareStatement(sql);
 			ps.setString(1, u.getNombreUsuario());
-//			ps.setString(2, null); TODO: POR QUE NO HAY UN GET PARA ESTO??????
 			ps.setString(2, u.getContrasenyaEXCLUSIVOBD());
 			ps.setString(3, u.getNombre());
 			ps.setString(4, u.getEmail());
@@ -279,6 +278,89 @@ public class BD {
 		
 	}
 	
+	
+	/**
+	 * Metodo que devuelve los datos del Catalogo
+	 * 
+	 * @return Catalogo
+	 */
+	public Catalogo ReturnCatalogoBD() {
+	    Catalogo cat = new Catalogo();
+	    
+	    // Películas
+	    String sql = "SELECT * FROM Peliculas";
+	    try (PreparedStatement ps = con.prepareStatement(sql);
+	         ResultSet rs = ps.executeQuery()) {
+	        while (rs.next()) {
+	            Genero gen = Genero.desdeTexto(rs.getString("genero"));
+	            if (gen == null) continue;
+	            
+	            Pelicula p = new Pelicula(
+	                rs.getString("nombre"),
+	                gen,
+	                rs.getInt("anyo"),
+	                rs.getString("descripcion"),
+	                rs.getDouble("rating"),
+	                rs.getInt("VIP") == 1,
+	                rs.getInt("duracion")
+	            );
+	            cat.añadirContenido(p);
+	        }
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	    }
+	    
+	    // Series
+	    sql = "SELECT * FROM Series";
+	    try (PreparedStatement ps = con.prepareStatement(sql);
+	         ResultSet rs = ps.executeQuery()) {
+	        while (rs.next()) {
+	            Genero gen = Genero.desdeTexto(rs.getString("genero"));
+	            if (gen == null) continue;
+	            
+	            Serie s = new Serie(
+	                rs.getString("nombre"),
+	                gen,
+	                rs.getInt("anyo"),
+	                rs.getString("descripcion"),
+	                rs.getDouble("rating"),
+	                rs.getInt("VIP") == 1,
+	                rs.getInt("temporadas"),
+	                rs.getInt("episodios")
+	            );
+	            cat.añadirContenido(s);
+	        }
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	    }
+	    
+	    return cat;
+	}
+	
+	
+	/**
+	 * Recibe un Usuario y comprueba si existe en la BD
+	 * 
+	 * 
+	 * @param u
+	 * @return false si no existe, true si existe
+	 */
+	public boolean checkUser(String u) {
+		
+		String sql = "SELECT Usuario FROM Usuarios WHERE Usuario = ?;";
+		
+		try(PreparedStatement ps = con.prepareStatement(sql)){
+			ps.setString(1, u);
+			
+			try (ResultSet rs = ps.executeQuery()) {
+	            return rs.next();   //True si existe, False is no existe
+	        }
+			
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return false;
+	}
 	
 	
 }
